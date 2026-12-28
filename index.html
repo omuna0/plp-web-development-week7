@@ -7,7 +7,10 @@
 
     <title>SpendWise Dashboard</title>
 
+ 
     <link rel="stylesheet" href="style.css">
+
+
     <script src="script.js" defer></script>
 </head>
 
@@ -34,10 +37,10 @@
             </div>
         </aside>
 
-  
+   
         <main class="main-content" id="dashboard">
 
-      
+    
             <header class="top-header">
                 <div>
                     <h1>Dashboard</h1>
@@ -71,8 +74,7 @@
 
             </section>
 
-      
-            <section class="expense-section" id="budget-form-section">
+            <section class="form-section">
                 <h2>Set Monthly Budget</h2>
 
                 <form id="budget-form">
@@ -94,7 +96,6 @@
                 <p id="budget-message" class="message" aria-live="polite"></p>
             </section>
 
-        
             <section class="categories-section" id="categories-section">
                 <div class="section-heading">
                     <h2>Expense Categories</h2>
@@ -104,55 +105,61 @@
                 <div class="card-grid">
 
                     <article class="category-card" tabindex="0">
+                        <div class="category-icon">🍔</div>
                         <h3>Food</h3>
                         <p class="amount" data-category-total="Food">KSh 0.00</p>
                         <div class="card-bottom">
-                            <span>Percentage</span>
+                            <span>Share of expenses</span>
                             <strong data-category-percent="Food">0%</strong>
                         </div>
                     </article>
 
                     <article class="category-card" tabindex="0">
+                        <div class="category-icon">🚌</div>
                         <h3>Transport</h3>
                         <p class="amount" data-category-total="Transport">KSh 0.00</p>
                         <div class="card-bottom">
-                            <span>Percentage</span>
+                            <span>Share of expenses</span>
                             <strong data-category-percent="Transport">0%</strong>
                         </div>
                     </article>
 
                     <article class="category-card" tabindex="0">
+                        <div class="category-icon">🏠</div>
                         <h3>Rent</h3>
                         <p class="amount" data-category-total="Rent">KSh 0.00</p>
                         <div class="card-bottom">
-                            <span>Percentage</span>
+                            <span>Share of expenses</span>
                             <strong data-category-percent="Rent">0%</strong>
                         </div>
                     </article>
 
                     <article class="category-card" tabindex="0">
+                        <div class="category-icon">🎮</div>
                         <h3>Entertainment</h3>
                         <p class="amount" data-category-total="Entertainment">KSh 0.00</p>
                         <div class="card-bottom">
-                            <span>Percentage</span>
+                            <span>Share of expenses</span>
                             <strong data-category-percent="Entertainment">0%</strong>
                         </div>
                     </article>
 
                     <article class="category-card" tabindex="0">
+                        <div class="category-icon">💰</div>
                         <h3>Savings</h3>
                         <p class="amount" data-category-total="Savings">KSh 0.00</p>
                         <div class="card-bottom">
-                            <span>Percentage</span>
+                            <span>Share of expenses</span>
                             <strong data-category-percent="Savings">0%</strong>
                         </div>
                     </article>
 
                     <article class="category-card" tabindex="0">
+                        <div class="category-icon">💡</div>
                         <h3>Utilities</h3>
                         <p class="amount" data-category-total="Utilities">KSh 0.00</p>
                         <div class="card-bottom">
-                            <span>Percentage</span>
+                            <span>Share of expenses</span>
                             <strong data-category-percent="Utilities">0%</strong>
                         </div>
                     </article>
@@ -160,8 +167,8 @@
                 </div>
             </section>
 
-      
-            <section class="expense-section" id="expense-section">
+          
+            <section class="form-section" id="expense-section">
                 <h2>Add New Expense</h2>
 
                 <form id="expense-form">
@@ -207,13 +214,11 @@
                     </div>
 
                     <button type="submit">Add Expense</button>
-
                 </form>
 
                 <p id="expense-message" class="message" aria-live="polite"></p>
             </section>
 
-       
             <section class="activity-section" id="activity-section">
                 <h2>Recent Transactions</h2>
 
@@ -238,12 +243,12 @@
                 </div>
             </section>
 
-            <footer>
+          
+            <footer class="footer">
                 <p>&copy; 2026 SpendWise Dashboard. All rights reserved.</p>
             </footer>
 
         </main>
-
     </div>
 
 </body>
