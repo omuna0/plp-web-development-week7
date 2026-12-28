@@ -1,9 +1,8 @@
 
+
 let monthlyBudget = 0;
 
-
 let expenses = [];
-
 
 const categories = [
     "Food",
@@ -37,7 +36,6 @@ const expenseMessage = document.getElementById("expense-message");
 
 
 
-
 function formatMoney(amount) {
     return "KSh " + amount.toLocaleString("en-KE", {
         minimumFractionDigits: 2,
@@ -47,12 +45,10 @@ function formatMoney(amount) {
 
 
 
-
 function calculateTotalExpenses() {
     let total = 0;
 
-
-    for (let expense of expenses) {
+    for (const expense of expenses) {
         total += expense.amount;
     }
 
@@ -63,9 +59,7 @@ function calculateTotalExpenses() {
 
 
 function calculateRemainingBalance() {
-    const totalExpenses = calculateTotalExpenses();
-
-    return monthlyBudget - totalExpenses;
+    return monthlyBudget - calculateTotalExpenses();
 }
 
 
@@ -96,13 +90,12 @@ function updateBudgetSummary() {
     totalDisplay.textContent = formatMoney(totalExpenses);
     remainingDisplay.textContent = formatMoney(remainingBalance);
 
- 
     budgetMessage.textContent = checkBudgetStatus();
 
     if (remainingBalance < 0) {
-        remainingDisplay.style.color = "#d9534f";
+        remainingDisplay.style.color = "var(--danger-color)";
     } else {
-        remainingDisplay.style.color = "#24966f";
+        remainingDisplay.style.color = "var(--success-color)";
     }
 }
 
@@ -110,28 +103,23 @@ function updateBudgetSummary() {
 
 
 function updateCategoryCards() {
+    const totalExpenses = calculateTotalExpenses();
 
-
-    for (let category of categories) {
-
+    for (const category of categories) {
         let categoryTotal = 0;
 
-      
-        for (let expense of expenses) {
-
+        for (const expense of expenses) {
             if (expense.category === category) {
                 categoryTotal += expense.amount;
             }
         }
 
         let percentage = 0;
-        const totalExpenses = calculateTotalExpenses();
 
         if (totalExpenses > 0) {
             percentage = (categoryTotal / totalExpenses) * 100;
         }
 
-      
         const amountElement = document.querySelector(
             `[data-category-total="${category}"]`
         );
@@ -140,7 +128,6 @@ function updateCategoryCards() {
             `[data-category-percent="${category}"]`
         );
 
-   
         amountElement.textContent = formatMoney(categoryTotal);
         percentageElement.textContent = percentage.toFixed(1) + "%";
     }
@@ -150,12 +137,9 @@ function updateCategoryCards() {
 
 
 function displayExpenses() {
-
-  
     expenseList.innerHTML = "";
 
     if (expenses.length === 0) {
-
         const row = document.createElement("tr");
         const cell = document.createElement("td");
 
@@ -168,9 +152,7 @@ function displayExpenses() {
         return;
     }
 
- 
     for (let i = 0; i < expenses.length; i++) {
-
         const expense = expenses[i];
 
         const row = document.createElement("tr");
@@ -186,14 +168,11 @@ function displayExpenses() {
         dateCell.textContent = expense.date;
         amountCell.textContent = formatMoney(expense.amount);
 
-       
         const deleteButton = document.createElement("button");
 
         deleteButton.textContent = "Delete";
         deleteButton.type = "button";
         deleteButton.className = "delete-button";
-
-    
         deleteButton.dataset.index = i;
 
         actionCell.appendChild(deleteButton);
@@ -221,13 +200,10 @@ function updateDashboard() {
 
 
 budgetForm.addEventListener("submit", function(event) {
-
-  
     event.preventDefault();
 
     const enteredBudget = Number(budgetInput.value);
 
-  
     if (!Number.isFinite(enteredBudget) || enteredBudget <= 0) {
         budgetMessage.textContent =
             "Please enter a valid budget greater than zero.";
@@ -237,17 +213,15 @@ budgetForm.addEventListener("submit", function(event) {
 
     monthlyBudget = enteredBudget;
 
-    budgetMessage.textContent = "Your monthly budget has been updated.";
-
+    budgetMessage.textContent =
+        "Your monthly budget has been updated.";
 
     updateDashboard();
 });
 
 
 
-
 expenseForm.addEventListener("submit", function(event) {
-
     event.preventDefault();
 
     const name = expenseNameInput.value.trim();
@@ -255,23 +229,25 @@ expenseForm.addEventListener("submit", function(event) {
     const category = expenseCategoryInput.value;
     const date = expenseDateInput.value;
 
-    if (name === "" || !Number.isFinite(amount) ||
-        amount <= 0 || category === "" || date === "") {
-
+    if (
+        name === "" ||
+        !Number.isFinite(amount) ||
+        amount <= 0 ||
+        !categories.includes(category) ||
+        date === ""
+    ) {
         expenseMessage.textContent =
             "Please enter valid information in all fields.";
 
         return;
     }
 
-  
     if (monthlyBudget <= 0) {
         expenseMessage.textContent =
             "Please set your monthly budget before adding expenses.";
 
         return;
     }
-
 
     const newExpense = {
         name: name,
@@ -280,57 +256,45 @@ expenseForm.addEventListener("submit", function(event) {
         date: date
     };
 
-
     expenses.push(newExpense);
 
     expenseMessage.textContent = "Expense added successfully!";
 
-
     expenseForm.reset();
 
-  
     updateDashboard();
 
+    expenseDateInput.value = new Date().toISOString().split("T")[0];
 });
 
 
 
 
 expenseList.addEventListener("click", function(event) {
-
- 
     if (event.target.classList.contains("delete-button")) {
-
         const expenseIndex = Number(event.target.dataset.index);
 
-      
         expenses.splice(expenseIndex, 1);
 
-        expenseMessage.textContent = "Expense deleted successfully.";
+        expenseMessage.textContent =
+            "Expense deleted successfully.";
 
-       
         updateDashboard();
     }
-
 });
 
 
 
 
 function initializeDashboard() {
-
     updateDashboard();
 
- 
-    const today = new Date().toISOString().split("T")[0];
-
-    expenseDateInput.value = today;
-
-    
-    expenseDateInput.max = today;
+    expenseDateInput.value = new Date().toISOString().split("T")[0];
 
     console.log("SpendWise Dashboard is ready.");
 }
+
+
 
 
 initializeDashboard();
