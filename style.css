@@ -1,0 +1,164 @@
+
+.expense-section {
+    background: var(--surface-color);
+    padding: 25px;
+    margin-top: 25px;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.expense-section h2 {
+    color: var(--primary-text);
+    margin-bottom: 20px;
+}
+
+
+#budget-form,
+#expense-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 180px;
+    gap: 8px;
+}
+
+.form-group label {
+    color: var(--primary-text);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--surface-color);
+    color: var(--primary-text);
+    font: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: 2px solid var(--brand-color);
+    outline-offset: 2px;
+}
+
+
+#budget-form button,
+#expense-form button {
+    background: var(--brand-color);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 200ms ease, opacity 200ms ease;
+}
+
+#budget-form button:hover,
+#expense-form button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+
+.message {
+    margin-top: 15px;
+    color: var(--brand-color);
+    font-weight: 600;
+}
+
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.activity-section table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.activity-section th,
+.activity-section td {
+    padding: 14px;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+}
+
+.activity-section th {
+    background: var(--brand-light);
+    color: var(--primary-text);
+}
+
+.activity-section td {
+    color: var(--primary-text);
+}
+
+
+.delete-button {
+    background: #d9534f;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: transform 200ms ease;
+}
+
+.delete-button:hover {
+    transform: translateY(-2px);
+}
+
+
+.summary-section {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.summary-card {
+    background: var(--surface-color);
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+}
+
+.summary-card h3 {
+    color: var(--secondary-text);
+    font-size: 15px;
+}
+
+.summary-card h2 {
+    color: var(--primary-text);
+    margin: 12px 0;
+}
+
+
+@media (max-width: 767px) {
+    .summary-section {
+        grid-template-columns: 1fr;
+    }
+
+    #budget-form,
+    #expense-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-group {
+        width: 100%;
+    }
+}
